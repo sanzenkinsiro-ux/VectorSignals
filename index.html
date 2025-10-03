@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Signals - Precision Trading Alerts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        :root {
+            --primary: #00f0b3;
+            --primary-dark: #00c292;
+            --secondary: #8a2be2;
+            --accent: #ff2d75;
+            --bg-dark: #0a0e17;
+            --bg-card: #121826;
+            --bg-card-hover: #1a2235;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-tertiary: #718096;
+            --border: #2d3748;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-card: linear-gradient(145deg, #1a2235 0%, #121826 100%);
+        }
+        .light-mode {
+            --bg-dark: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-card-hover: #edf2f7;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-tertiary: #718096;
+            --border: #e2e8f0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 240, 179, 0.3);
+        }
+        .logo-icon i {
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+        }
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0 auto;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(0, 240, 179, 0.1);
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            margin-left: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover {
+            color: var(--primary);
+            background: rgba(0, 240, 179, 0.1);
+        }
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            margin-left: auto;
+        }
+        .hero {
+            position: relative;
+            padding: 8rem 0 6rem;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 179, 0.05) 0%, transparent 20%),
+                linear-gradient(to bottom, var(--bg-dark), #0d121f);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 240, 179, 0.15);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 240, 179, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .live-signal-ticker {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            display: inline-flex;
+            gap: 12px;
+            margin: 0 auto;
+            animation: pulse 2s infinite;
+            max-width: 600px;
+        }
+        .signal-badge {
+            background: var(--success);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .signal-text {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(138, 43, 226, 0.4);
+        }
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+        .demo-video {
+            margin-top: 2rem;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-stats-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            min-width: 150px;
+        }
+        .hero-stats-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+            animation: iconPulse 2s infinite ease-in-out;
+        }
+        .hero-stats-item .number {
+            font-size: 2.25rem;
+            font-weight: 700;
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-family: 'IBM Plex Mono', monospace;
+            animation: numberPulse 2s infinite ease-in-out;
+        }
+        .hero-stats-item .label {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(0, 240, 179, 0.5)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 10px rgba(0, 240, 179, 0.7)); }
+        }
+        @keyframes numberPulse {
+            0%, 100% { color: var(--text-primary); }
+            50% { color: var(--primary); }
+        }
+        .features {
+            padding: 6rem 0;
+            background: var(--bg-dark);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0, 240, 179, 0.3);
+        }
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 240, 179, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .feature-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(0, 240, 179, 0.2);
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 240, 179, 0.5);
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .feature-card p {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+        }
+        .how-it-works {
+            margin-top: 3rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+        .how-it-works-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .process-step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 240, 179, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 240, 179, 0.1);
+            transition: all 0.3s ease;
+        }
+        .process-step:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background: rgba(0, 240, 179, 0.1);
+        }
+        .process-step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+        }
+        .process-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .process-step p {
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .pricing {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, var(--bg-dark) 0%, #0d121f 100%);
+        }
+        .pricing-card-container {
+            display: flex;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 240, 179, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 240, 179, 0.15);
+        }
+        .ribbon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--bg-dark);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            animation: ribbonPulse 2s infinite ease-in-out;
+        }
+        @keyframes ribbonPulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        .pricing-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--primary);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-tertiary);
+        }
+        .features-list {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .features-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+        }
+        .features-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-top: 0.4rem;
+        }
+        .pricing-card .cta-button {
+            display: block;
+            width: 100%;
+            margin: 1.5rem 0 1rem;
+            padding: 1rem;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 240, 179, 0.2);
+        }
+        .pricing-card .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 240, 179, 0.3);
+        }
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-top: 1rem;
+            line-height: 1.4;
+            max-width: 500px;
+            margin: 1rem auto 0;
+        }
+        .social-proof {
+            padding: 6rem 0;
+            background: var(--bg-dark);
+            position: relative;
+        }
+        .testimonials-carousel {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-card {
+            min-width: 100%;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border-top: 3px solid var(--primary);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
+            /* 🔥 Force equal height */
+            min-height: 350px;
+        }
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--bg-dark);
+            font-size: 1.2rem;
+        }
+        .testimonial-meta {
+            flex: 1;
+        }
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        .testimonial-pl {
+            font-size: 0.9rem;
+            color: var(--success);
+            margin-top: 0.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .testimonial-stars {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex: 1;
+            /* Prevent content from pushing footer down */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .carousel-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            transform: scale(1.1);
+        }
+        .live-path {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, #0d121f 0%, var(--bg-dark) 100%);
+        }
+        .path-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+        }
+        .path-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+        .path-step {
+            flex: 1;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            position: relative;
+            z-index: 2;
+            min-width: 200px;
+        }
+        .path-step-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 240, 179, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        .path-step-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(0, 240, 179, 0.2);
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 240, 179, 0.5);
+        }
+        .path-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .path-step p {
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .faq-section, .legal-section {
+            padding: 6rem 0;
+            background: var(--bg-dark);
+            display: none;
+        }
+        .legal-section.visible, .faq-section.visible {
+            display: block;
+        }
+        .close-section-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 45, 117, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .close-section-btn:hover {
+            background: rgba(255, 45, 117, 0.3);
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .faq-question {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .faq-answer {
+            color: var(--text-tertiary);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        .legal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            text-align: left;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .legal-content h3 {
+            font-size: 1.75rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+        .legal-content p {
+            margin-bottom: 1.25rem;
+            color: var(--text-tertiary);
+        }
+        .footer {
+            background: #080c14;
+            color: var(--text-tertiary);
+            text-align: center;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .footer-links a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        .section-line {
+            height: 2px;
+            background: var(--gradient-primary);
+            width: 0%;
+            margin: 2.5rem auto;
+            transition: width 0.8s ease-out;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-toggle { display: block; }
+            .demo-video { max-width: 100%; }
+            .hero-stats { gap: 1.5rem; flex-direction: column; }
+            .path-steps {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .path-steps::before {
+                display: none;
+            }
+            .process-steps {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .pricing-card {
+                padding: 1.5rem;
+                max-width: 95%;
+            }
+            .price {
+                font-size: 2.5rem;
+            }
+            .cta-button {
+                padding: 0.75rem;
+                font-size: 1rem;
+            }
+            .testimonial-card {
+                padding: 1.75rem;
+                min-height: 300px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .section-header h2 { font-size: 2rem; }
+            .live-signal-ticker { 
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            .carousel-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body data-aos-easing="ease" data-aos-duration="800">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">Vector Signals</div>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="etfs.html">ETFs</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+    <section class="hero" id="home" data-aos="fade-down">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge" data-aos="fade-up" data-aos-delay="100">PRECISION TRADING ALERTS</div>
+                <h1 data-aos="fade-up" data-aos-delay="150">AI-Powered ETF Signals for Consistent Profits</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Get daily BUY alerts for SPY & UPRO. Our AI-driven momentum strategy delivers precise entry points, stop-loss levels, and profit targets directly to your Telegram. Start with just $5 for your first month.</p>
+                <div class="cta-button-container">
+                    <!-- ✅ Hero CTA with coupon -->
+                    <a href="https://whop.com/checkout/plan_tl7tuWuosCmgW?d2c=true&promo=VECTOR5" target="_blank" class="cta-button" data-aos="zoom-in" data-aos-delay="300">Get Started for $5</a>
+                    <p style="font-size:0.85rem; color:var(--text-tertiary); margin-top:0.5rem;">Use promo code <strong>VECTOR5</strong> at checkout for $5 first month.</p>
+                    <div class="live-signal-ticker" data-aos="fade-up" data-aos-delay="350">
+                        <div class="signal-badge">✅ RECENT WIN</div>
+                        <div class="signal-text">BUY <strong>SPY</strong> @ $634.85 → TP HIT (STILL HOLDING)</div>
+                    </div>
+                </div>
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                    <div class="hero-stats-item">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="number">2.4:1</span>
+                        <span class="label">Avg. R:R</span>
+                    </div>
+                    <div class="hero-stats-item">
+                        <i class="fas fa-bell"></i>
+                        <span class="number">Daily</span>
+                        <span class="label">Alerts</span>
+                    </div>
+                    <div class="hero-stats-item">
+                        <i class="fas fa-users"></i>
+                        <span class="number">1K+</span>
+                        <span class="label">Traders</span>
+                    </div>
+                </div>
+                <div class="section-line" data-aos="fade-up" data-aos-delay="450"></div>
+            </div>
+        </div>
+    </section>
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Why Traders Choose Vector Signals</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Our proprietary algorithm combines technical analysis with AI predictions to deliver high-probability trading signals</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fab fa-telegram-plane"></i>
+                    </div>
+                    <h3>Real-Time Telegram Alerts</h3>
+                    <p>Instant notifications for entries, exits, and stop-loss levels delivered directly to your Telegram</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Predictions</h3>
+                    <p>Advanced machine learning models analyze market patterns to forecast optimal trade timing</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Proven Strategy</h3>
+                    <p>Backtested momentum strategy optimized for SPY & UPRO with consistent performance</p>
+                </div>
+            </div>
+            <div class="how-it-works" data-aos="fade-up" data-aos-delay="500">
+                <h3 class="how-it-works-title">How We Generate Signals</h3>
+                <div class="process-steps">
+                    <div class="process-step" data-aos="fade-up" data-aos-delay="600">
+                        <div class="process-step-number">1</div>
+                        <h3>Real-Time Market Intelligence</h3>
+                        <p>We ingest live price, volume, and volatility data across global exchanges—capturing market momentum before it moves.</p>
+                    </div>
+                    <div class="process-step" data-aos="fade-up" data-aos-delay="700">
+                        <div class="process-step-number">2</div>
+                        <h3>AI-Powered Edge Detection</h3>
+                        <p>Our proprietary neural network identifies high-probability breakout and reversal patterns with institutional-grade precision.</p>
+                    </div>
+                    <div class="process-step" data-aos="fade-up" data-aos-delay="800">
+                        <div class="process-step-number">3</div>
+                        <h3>Instant Signal Execution</h3>
+                        <p>Within milliseconds of confirmation, you receive exact entry, stop-loss, and take-profit levels—delivered straight to Telegram.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="900"></div>
+        </div>
+    </section>
+    <!-- ✅ SINGLE PRICING SECTION -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Everything You Need — One Simple Plan</h2>
+                <p data-aos="fade-up" data-aos-delay="100">All premium features included. First month just $5. Cancel anytime.</p>
+            </div>
+            <div class="pricing-card-container" data-aos="fade-up" data-aos-delay="200">
+                <div class="pricing-card">
+                    <div class="ribbon">MOST POPULAR</div>
+                    <h3>Vector Signals</h3>
+                    <div class="price">$19<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>Daily SPY & UPRO Alerts</li>
+                        <li>AI-Powered Entry & Exit Predictions</li>
+                        <li>Precise Stop-Loss & Take-Profit Levels</li>
+                        <li>Trailing Stop Updates</li>
+                        <li>Weekly Strategy Backtests</li>
+                        <li>1:1 Coaching Sessions</li>
+                        <li>Real-Time Telegram Delivery</li>
+                        <li><strong>First month only $5</strong></li>
+                    </ul>
+                    <!-- ✅ Pricing CTA with coupon -->
+                    <a href="https://whop.com/checkout/plan_tl7tuWuosCmgW?d2c=true&coupon=VECTOR5" target="_blank" class="cta-button">Get Started for $5</a>
+                    <p style="font-size:0.85rem; color:var(--text-tertiary); margin-top:0.5rem;">Use promo code <strong>VECTOR5</strong> at checkout for $5 first month.</p>
+                    <p class="disclaimer">Trading involves risk. Past performance is not indicative of future results. This is not financial advice.</p>
+                </div>
+            </div>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="300"></div>
+        </div>
+    </section>
+    <section class="social-proof">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Trusted by Traders Worldwide</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Join thousands of traders who have transformed their ETF trading</p>
+            </div>
+            <div class="testimonials-carousel" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">MR</div>
+                            <div class="testimonial-meta">
+                                <div class="testimonial-name">Michael R.</div>
+                                <div class="testimonial-role">Verified Trader</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The AI predictions are scarily accurate. I've doubled my account in 3 months following these signals."</p>
+                        <div class="testimonial-pl">+ $4,200 this month</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">SL</div>
+                            <div class="testimonial-meta">
+                                <div class="testimonial-name">Sarah L.</div>
+                                <div class="testimonial-role">Verified Trader</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The Telegram alerts are lightning fast. I get in before the move happens every time."</p>
+                        <div class="testimonial-pl">5/7 wins this week</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">DK</div>
+                            <div class="testimonial-meta">
+                                <div class="testimonial-name">David K.</div>
+                                <div class="testimonial-role">Verified Trader</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Worth every penny. The Elite coaching helped me understand the strategy deeply."</p>
+                        <div class="testimonial-pl">+12% portfolio growth</div>
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <button class="carousel-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="500"></div>
+        </div>
+    </section>
+    <section class="live-path">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Your Path to Trading Success</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Start profiting in just 4 simple steps</p>
+            </div>
+            <div class="path-steps" data-aos="fade-up" data-aos-delay="200">
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Sign Up</h3>
+                    <p>Start for just $5 — takes under 2 minutes</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Get Alerts</h3>
+                    <p>Receive signals directly on Telegram</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Execute Trades</h3>
+                    <p>Follow precise entry and exit instructions</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Profit</h3>
+                    <p>Watch your portfolio grow consistently</p>
+                </div>
+            </div>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="300"></div>
+        </div>
+    </section>
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Frequently Asked Questions</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Everything you need to know about our service</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;" data-aos="fade-up" data-aos-delay="200">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I receive the trading signals?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        All signals are delivered instantly via Telegram. After signing up, you'll be added to our private channel where alerts are posted in real time.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What ETFs do you cover?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We currently provide live signals for SPY and UPRO. QQQ is in advanced testing and will be added in 2026. See our <a href="etfs.html" style="color:var(--primary);">ETFs page</a> for full details.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is there a free trial?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We don’t offer a free trial, but you can get started for just <strong>$5 for your first month</strong>. Cancel anytime before renewal.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you provide sell signals?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. Every alert includes a precise entry, stop-loss, and take-profit level. We also send follow-up alerts for trailing stops or early exits when needed.
+                    </div>
+                </div>
+            </div>
+            <button class="close-section-btn" onclick="hideSection('faq')">← Back to Top</button>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="300"></div>
+        </div>
+    </section>
+    <section id="terms" class="legal-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Terms of Service</h2>
+            </div>
+            <div class="legal-content" data-aos="fade-up" data-aos-delay="100">
+                <p>Last updated: June 2025</p>
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing or using Vector Signals, you agree to be bound by these Terms of Service. If you disagree, please do not use our service.</p>
+                <h3>2. Service Description</h3>
+                <p>We provide AI-generated trading signals for educational and informational purposes only. We are not registered financial advisors, brokers, or investment firms.</p>
+                <h3>3. No Financial Advice</h3>
+                <p>All content is for informational purposes only. Trading involves substantial risk. You alone assume full responsibility for your trades and outcomes.</p>
+                <h3>4. Subscription & Cancellation</h3>
+                <p>Subscriptions renew automatically. You may cancel anytime via your account dashboard or by contacting support. No refunds for partial months.</p>
+                <h3>5. Limitation of Liability</h3>
+                <p>We are not liable for any losses incurred from using our signals. Past performance does not guarantee future results.</p>
+            </div>
+            <button class="close-section-btn" onclick="hideSection('terms')">← Back to Top</button>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="200"></div>
+        </div>
+    </section>
+    <section id="privacy" class="legal-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Privacy Policy</h2>
+            </div>
+            <div class="legal-content" data-aos="fade-up" data-aos-delay="100">
+                <p>Last updated: June 2025</p>
+                <h3>1. Information We Collect</h3>
+                <p>We collect only essential information: name, email, and payment details (processed securely via Stripe/PayPal). We do not store trading activity or portfolio data.</p>
+                <h3>2. How We Use Your Data</h3>
+                <p>Your data is used solely to deliver our service, process payments, and communicate important updates. We never sell or share your data with third parties.</p>
+                <h3>3. Data Security</h3>
+                <p>We implement industry-standard security measures to protect your personal information. Payment processing is handled by PCI-compliant providers.</p>
+                <h3>4. Your Rights</h3>
+                <p>You may request access, correction, or deletion of your personal data at any time by emailing us.</p>
+                <h3>5. Contact</h3>
+                <p>Questions about this policy? Contact us at <a href="mailto:sanzenkinsiro@gmail.com" style="color:var(--primary);">sanzenkinsiro@gmail.com</a>.</p>
+            </div>
+            <button class="close-section-btn" onclick="hideSection('privacy')">← Back to Top</button>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="200"></div>
+        </div>
+    </section>
+    <section id="contact" class="contact-section" style="padding:6rem 0; background:var(--bg-dark); text-align:center;">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-aos="fade-up">Contact Us</h2>
+                <p data-aos="fade-up" data-aos-delay="100">We’re here to help!</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200" style="font-size:1.2rem; color:var(--text-secondary); max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:1.25rem;">
+                <p>
+                    Email: <a href="mailto:sanzenkinsiro@gmail.com" style="color:var(--primary); text-decoration: none;">sanzenkinsiro@gmail.com</a>
+                </p>
+                <p>
+                    For common questions, visit our <a href="#faq" style="color:var(--primary); text-decoration: none; font-weight: 600;" onclick="showSection('faq'); return false;">FAQ page</a>.
+                </p>
+            </div>
+            <div class="section-line" data-aos="fade-up" data-aos-delay="300"></div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">Vector Signals</div>
+            </div>
+            <div class="footer-links">
+                <a href="#" onclick="showSection('privacy'); return false;">Privacy Policy</a>
+                <a href="#" onclick="showSection('terms'); return false;">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#" onclick="showSection('faq'); return false;">FAQ</a>
+            </div>
+            <p>&copy; 2025 Vector Signals. All rights reserved.</p>
+            <p class="disclaimer">Trading involves significant risk and is not suitable for all investors. Past performance is not indicative of future results. This is not financial advice.</p>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800
+        });
+        // Theme Toggle with localStorage persistence
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon();
+        }
+        function updateThemeIcon() {
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+        // Apply saved theme on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            updateThemeIcon();
+        });
+        // Mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+        // Smooth scroll for regular anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (['#terms', '#privacy', '#faq'].includes(href)) return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    document.getElementById('nav-links').classList.remove('active');
+                }
+            });
+        });
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+        // Section line animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const line = entry.target.querySelector('.section-line');
+                    if (line) line.style.width = '100%';
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('section:not(.faq-section):not(.legal-section)').forEach(section => observer.observe(section));
+        // Show/hide legal sections
+        function showSection(id) {
+            document.querySelectorAll('.faq-section, .legal-section').forEach(el => {
+                el.classList.remove('visible');
+            });
+            const section = document.getElementById(id);
+            if (section) {
+                section.classList.add('visible');
+                window.scrollTo({ top: section.offsetTop - 80, behavior: 'smooth' });
+            }
+        }
+        function hideSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.classList.remove('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        // Testimonial Carousel with Arrow Navigation
+        let currentTestimonial = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const totalTestimonials = 3;
+        function updateTestimonial() {
+            testimonialTrack.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+        }
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            updateTestimonial();
+        });
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateTestimonial();
+        });
+    </script>
+</body>
+</html>
